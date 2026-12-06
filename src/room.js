@@ -86,6 +86,8 @@ export async function joinRoom (name, identity, h) {
   const myLabel = await keyLabel(self.profileId)
   client = new WebSocketProxyClient({
     requireSealed: true,
+    // El TURN y el buzón del perfil (identity ≥ 0.143.0): el proxio ya no da TURN.
+    transport: identity.transport,
     myEncPub: enc.encPub,
     myEncPrivateKey: enc.privateKey,
     maxReconnectAttempts: Infinity,
